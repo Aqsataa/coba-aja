@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQSATA • Cinematic Video Editor Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cineRed: {
+                            light: '#ff2a35',
+                            DEFAULT: '#E50914',
+                            dark: '#b2070f',
+                        },
+                        darkBg: '#0B0B0C',
+                        darkCard: '#141416',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E50914;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b2070f;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-nav {
+            background: rgba(11, 11, 12, 0.75);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-card {
+            background: rgba(20, 20, 22, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(229, 9, 20, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(229, 9, 20, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Interactive Mouse Glow */
+        #mouse-glow {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(229, 9, 20, 0.07) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        /* Typing cursor effect */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Scroll Reveal base style */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Aspect ratio overlay */
+        .aspect-cinematic {
+            aspect-ratio: 21 / 9;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans overflow-x-hidden selection:bg-cineRed selection:text-white">
+
+    <!-- Mouse Glow Effect (Desktop Only) -->
+    <div id="mouse-glow" class="fixed top-0 left-0 rounded-full mix-blend-screen hidden md:block"></div>
+
+    <!-- PRELOADER -->
+    <div id="preloader" class="fixed inset-0 bg-darkBg z-50 flex flex-col justify-center items-center transition-opacity duration-700">
+        <div class="relative flex items-center justify-center">
+            <!-- Outer Spinning Ring -->
+            <div class="w-24 h-24 rounded-full border-2 border-t-cineRed border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+            <!-- Inner Glowing Circle -->
+            <div class="absolute w-16 h-16 rounded-full border border-gray-800 flex items-center justify-center">
+                <span class="text-cineRed font-syne text-xl tracking-wider animate-pulse">A</span>
+            </div>
+        </div>
+        <p class="mt-6 text-xs text-gray-500 font-mono tracking-widest uppercase animate-pulse">Memuat Pengalaman Cinematic...</p>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-300 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#hero" class="group flex items-center gap-2">
+                <span class="font-syne text-2xl tracking-tighter text-white group-hover:text-cineRed transition-colors">
+                    AQ<span class="text-cineRed group-hover:text-white transition-colors">SATA</span>
+                </span>
+                <span class="w-1.5 h-1.5 bg-cineRed rounded-full animate-ping"></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="nav-link text-xs tracking-widest uppercase font-semibold text-gray-300 hover:text-cineRed transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-cineRed hover:after:w-full after:transition-all">Home</a>
+                <a href="#about" class="nav-link text-xs tracking-widest uppercase font-semibold text-gray-300 hover:text-cineRed transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-cineRed hover:after:w-full after:transition-all">About</a>
+                <a href="#portfolio" class="nav-link text-xs tracking-widest uppercase font-semibold text-gray-300 hover:text-cineRed transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-cineRed hover:after:w-full after:transition-all">Portfolio</a>
+                <a href="#services" class="nav-link text-xs tracking-widest uppercase font-semibold text-gray-300 hover:text-cineRed transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-cineRed hover:after:w-full after:transition-all">Services</a>
+                <a href="#testimonials" class="nav-link text-xs tracking-widest uppercase font-semibold text-gray-300 hover:text-cineRed transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-cineRed hover:after:w-full after:transition-all">Testimonials</a>
+            </nav>
+
+            <!-- CTA / Contact Button -->
+            <div class="hidden md:flex items-center">
+                <a href="#contact" class="px-5 py-2.5 bg-transparent border border-cineRed hover:bg-cineRed text-white text-xs font-bold tracking-widest uppercase rounded-sm transition-all duration-300 hover:shadow-[0_0_15px_rgba(229,9,20,0.5)]">
+                    Mulai Project <i class="fa-solid fa-arrow-right ml-2 text-[10px]"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-cineRed transition-colors p-2 focus:outline-none" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="fixed inset-y-0 right-0 w-full sm:w-80 bg-darkBg/95 backdrop-blur-xl z-50 transform translate-x-full transition-transform duration-500 ease-out border-l border-white/10">
+            <div class="flex flex-col h-full p-8 justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-12">
+                        <span class="font-syne text-2xl tracking-tighter text-white">AQ<span class="text-cineRed">SATA</span></span>
+                        <button id="close-menu-btn" class="text-white hover:text-cineRed transition-colors p-2" aria-label="Close Menu">
+                            <i class="fa-solid fa-xmark text-2xl"></i>
+                        </button>
+                    </div>
+                    <nav class="flex flex-col gap-6">
+                        <a href="#hero" class="mobile-nav-link text-lg font-medium text-gray-300 hover:text-cineRed transition-colors flex items-center justify-between">Home <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i></a>
+                        <a href="#about" class="mobile-nav-link text-lg font-medium text-gray-300 hover:text-cineRed transition-colors flex items-center justify-between">About <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i></a>
+                        <a href="#portfolio" class="mobile-nav-link text-lg font-medium text-gray-300 hover:text-cineRed transition-colors flex items-center justify-between">Portfolio <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i></a>
+                        <a href="#services" class="mobile-nav-link text-lg font-medium text-gray-300 hover:text-cineRed transition-colors flex items-center justify-between">Services <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i></a>
+                        <a href="#testimonials" class="mobile-nav-link text-lg font-medium text-gray-300 hover:text-cineRed transition-colors flex items-center justify-between">Testimonials <i class="fa-solid fa-chevron-right text-xs text-gray-600"></i></a>
+                    </nav>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <a href="#contact" class="mobile-nav-link text-center py-3 bg-cineRed text-white font-bold rounded-sm text-sm tracking-widest uppercase hover:bg-cineRed-dark transition-colors">
+                        Hubungi Sekarang
+                    </a>
+                    <div class="flex gap-4 justify-center text-gray-400">
+                        <a href="https://instagram.com" target="_blank" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://tiktok.com" target="_blank" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://wa.me" target="_blank" class="hover:text-white transition-colors text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Hero Background Placeholder Image -->
+        <div class="absolute inset-0 z-0">
+            <!-- Premium Dark Ambient Texture -->
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=1920" 
+                 alt="Cinematic production background set" 
+                 class="w-full h-full object-cover filter brightness-50 contrast-125 saturate-50 select-none opacity-45 scale-105 motion-safe:animate-[pulse_10s_infinite_alternate]" />
+            <!-- Gradient Overlays to melt the edges -->
+            <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-transparent to-darkBg"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-darkBg via-transparent to-darkBg"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 text-center flex flex-col items-center">
+            <!-- Mini Tagline -->
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-cineRed tracking-widest uppercase mb-8 select-none animate-bounce">
+                <span class="w-2 h-2 rounded-full bg-cineRed inline-block"></span> AVAILABLE FOR GLOBAL PROJECTS
+            </span>
+
+            <!-- Brand Name Hero -->
+            <h1 class="font-syne text-6xl sm:text-8xl md:text-9xl font-extrabold tracking-tighter text-white mb-4 drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)] select-none">
+                AQ<span class="text-transparent bg-clip-text bg-gradient-to-r from-cineRed via-rose-500 to-cineRed-dark">SATA</span>
+            </h1>
+
+            <!-- Animated Typing Text Subtitle -->
+            <div class="h-8 md:h-12 flex items-center justify-center mb-10">
+                <p id="typing-text" class="text-sm sm:text-lg md:text-xl font-medium tracking-wider text-gray-300 uppercase typing-cursor"></p>
+            </div>
+
+            <!-- CTA Actions -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 bg-cineRed hover:bg-cineRed-dark text-white font-bold tracking-widest uppercase rounded-sm transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_25px_rgba(229,9,20,0.6)] text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play text-[10px]"></i> Lihat Portfolio
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 hover:border-white hover:bg-white/5 text-white font-bold tracking-widest uppercase rounded-sm transition-all duration-300 text-xs flex items-center justify-center gap-2">
+                    Mulai Kerjasama <i class="fa-solid fa-comments text-[10px]"></i>
+                </a>
+            </div>
+
+            <!-- Scroll Indicator Mouse -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer select-none" onclick="document.getElementById('about').scrollIntoView()">
+                <div class="w-[24px] h-[40px] rounded-full border-2 border-white/30 flex justify-center p-[6px]">
+                    <div class="w-[4px] h-[8px] rounded-full bg-cineRed animate-[bounce_1.5s_infinite]"></div>
+                </div>
+                <span class="text-[9px] tracking-widest text-gray-500 uppercase font-semibold">SCROLL</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 relative overflow-hidden bg-gradient-to-b from-darkBg to-black/30">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Left: Profile Image with cinematic aspect frame -->
+                <div class="reveal relative flex justify-center lg:justify-start">
+                    <!-- Glow effect behind image -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-cineRed/10 rounded-full blur-3xl"></div>
+                    <div class="relative group max-w-md w-full">
+                        <!-- Frame Corner Lines -->
+                        <div class="absolute -top-3 -left-3 w-8 h-8 border-t-2 border-l-2 border-cineRed z-20"></div>
+                        <div class="absolute -bottom-3 -right-3 w-8 h-8 border-b-2 border-r-2 border-cineRed z-20"></div>
+                        
+                        <!-- Main Frame -->
+                        <div class="overflow-hidden rounded-sm border border-white/10 aspect-[4/5] relative">
+                            <img src="https://images.unsplash.com/photo-1542206395-9feb3edaa68d?auto=format&fit=crop&q=80&w=600" 
+                                 alt="AQSATA Editor on work setup" 
+                                 class="w-full h-full object-cover filter brightness-90 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-darkBg/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <h3 class="font-syne text-xl text-white">AQSATA</h3>
+                                <p class="text-xs text-cineRed font-semibold tracking-wider uppercase mt-1">Creative Director & Lead Editor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Description and stats -->
+                <div class="reveal flex flex-col justify-center">
+                    <span class="text-cineRed font-semibold text-xs tracking-widest uppercase mb-2">SIAPA SAYA</span>
+                    <h2 class="font-syne text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-6">MENGUBAH VISI MENJADI <span class="text-transparent bg-clip-text bg-gradient-to-r from-cineRed to-white">MAHA KARYA</span></h2>
+                    <p class="text-gray-300 leading-relaxed text-sm md:text-base mb-8">
+                        Halo! Saya AQSATA, seorang Video Editor dan Motion Designer profesional yang mendedikasikan karir saya untuk menceritakan cerita dengan visual kelas dunia. Menggabungkan color grading cinematic, sound design immersive, serta transisi presisi tinggi untuk menghasilkan pengalaman menonton yang tak terlupakan.
+                    </p>
+                    
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
+                        <div class="text-center sm:text-left">
+                            <h4 class="font-syne text-3xl sm:text-4xl text-white font-extrabold tracking-tight" id="stat-project">100+</h4>
+                            <p class="text-[10px] sm:text-xs text-gray-500 tracking-wider uppercase mt-1">PROJECT SELESAI</p>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <h4 class="font-syne text-3xl sm:text-4xl text-white font-extrabold tracking-tight" id="stat-client">50+</h4>
+                            <p class="text-[10px] sm:text-xs text-gray-500 tracking-wider uppercase mt-1">CLIENT GLOBAL</p>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <h4 class="font-syne text-3xl sm:text-4xl text-white font-extrabold tracking-tight" id="stat-experience">5+</h4>
+                            <p class="text-[10px] sm:text-xs text-gray-500 tracking-wider uppercase mt-1">TAHUN PENGALAMAN</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="py-24 bg-black/40 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cineRed font-semibold text-xs tracking-widest uppercase mb-2">GALERI PROJECT</span>
+                <h2 class="font-syne text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">PORTFOLIO TERBARU</h2>
+                <p class="text-gray-400 text-sm">Eksplorasi karya visual pilihan dari cinematic video editing, motion graphics, hingga music video berstandar tinggi.</p>
+                
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2 justify-center mt-10">
+                    <button class="filter-btn active px-4 py-2 text-xs font-semibold tracking-wider uppercase rounded-sm bg-cineRed text-white transition-all" data-category="all">Semua</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-semibold tracking-wider uppercase rounded-sm bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all" data-category="cinematic">Cinematic</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-semibold tracking-wider uppercase rounded-sm bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all" data-category="music">Music Video</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-semibold tracking-wider uppercase rounded-sm bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all" data-category="commercial">Commercial</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-semibold tracking-wider uppercase rounded-sm bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all" data-category="motion">Motion Design</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid (6 projects) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="portfolio-item glass-card overflow-hidden group rounded-sm" data-category="cinematic">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=600" 
+                             alt="Shadows of the Forest - Cinematic teaser" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="openVideoModal('Shadows of the Forest', 'Cinematic Short Film', 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=1200')" 
+                                    class="w-12 h-12 rounded-full bg-cineRed text-white flex items-center justify-center transform scale-75 group-hover:scale-100 transition-all hover:bg-cineRed-dark duration-300 shadow-[0_0_15px_rgba(229,9,20,0.8)]">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] text-cineRed font-semibold tracking-widest uppercase">Cinematic Short Film</span>
+                        <h3 class="font-syne text-lg text-white mt-2 group-hover:text-cineRed transition-colors">Shadows of the Forest</h3>
+                        <p class="text-xs text-gray-500 mt-2">Moody grading dan ambient sound design yang intens.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item glass-card overflow-hidden group rounded-sm" data-category="music">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=600" 
+                             alt="Cyberpunk Beats - Music video" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="openVideoModal('Cyberpunk Beats', 'Music Video', 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=1200')" 
+                                    class="w-12 h-12 rounded-full bg-cineRed text-white flex items-center justify-center transform scale-75 group-hover:scale-100 transition-all hover:bg-cineRed-dark duration-300 shadow-[0_0_15px_rgba(229,9,20,0.8)]">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] text-cineRed font-semibold tracking-widest uppercase">Music Video</span>
+                        <h3 class="font-syne text-lg text-white mt-2 group-hover:text-cineRed transition-colors">Neon Velocity</h3>
+                        <p class="text-xs text-gray-500 mt-2">Fast cut editing yang tersinkronisasi dengan musik synthwave.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="portfolio-item glass-card overflow-hidden group rounded-sm" data-category="commercial">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=600" 
+                             alt="Apex Carbon - Brand commercial" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="openVideoModal('Apex Carbon', 'Commercial Promo', 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&q=80&w=1200')" 
+                                    class="w-12 h-12 rounded-full bg-cineRed text-white flex items-center justify-center transform scale-75 group-hover:scale-100 transition-all hover:bg-cineRed-dark duration-300 shadow-[0_0_15px_rgba(229,9,20,0.8)]">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] text-cineRed font-semibold tracking-widest uppercase">Commercial Promo</span>
+                        <h3 class="font-syne text-lg text-white mt-2 group-hover:text-cineRed transition-colors">Apex Sports Car</h3>
+                        <p class="text-xs text-gray-500 mt-2">Iklan produk eksklusif dengan sentuhan grading premium.</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="portfolio-item glass-card overflow-hidden group rounded-sm" data-category="motion">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600" 
+                             alt="Hologram Interface - Motion graphic" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="openVideoModal('Future Horizon', 'Motion Design', 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200')" 
+                                    class="w-12 h-12 rounded-full bg-cineRed text-white flex items-center justify-center transform scale-75 group-hover:scale-100 transition-all hover:bg-cineRed-dark duration-300 shadow-[0_0_15px_rgba(229,9,20,0.8)]">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] text-cineRed font-semibold tracking-widest uppercase">Motion Design</span>
+                        <h3 class="font-syne text-lg text-white mt-2 group-hover:text-cineRed transition-colors">Future Horizon</h3>
+                        <p class="text-xs text-gray-500 mt-2">UI Animasi kompleks dan integrasi visual futuristik.</p>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="portfolio-item glass-card overflow-hidden group rounded-sm" data-category="cinematic">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&q=80&w=600" 
+                             alt="Echoes of Nature - Scenic documentary" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="openVideoModal('Echoes of Nature', 'Travel Documentary', 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&q=80&w=1200')" 
+                                    class="w-12 h-12 rounded-full bg-cineRed text-white flex items-center justify-center transform scale-75 group-hover:scale-100 transition-all hover:bg-cineRed-dark duration-300 shadow-[0_0_15px_rgba(229,9,20,0.8)]">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] text-cineRed font-semibold tracking-widest uppercase">Travel Documentary</span>
+                        <h3 class="font-syne text-lg text-white mt-2 group-hover:text-cineRed transition-colors">Echoes of Nature</h3>
+                        <p class="text-xs text-gray-500 mt-2">Eksplorasi panorama alam dengan transisi dinamis.</p>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="portfolio-item glass-card overflow-hidden group rounded-sm" data-category="commercial">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&q=80&w=600" 
+                             alt="Cyber Gaming - Brand ad" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button onclick="openVideoModal('Ultimate Gear Ad', 'Social Media Campaign', 'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&q=80&w=1200')" 
+                                    class="w-12 h-12 rounded-full bg-cineRed text-white flex items-center justify-center transform scale-75 group-hover:scale-100 transition-all hover:bg-cineRed-dark duration-300 shadow-[0_0_15px_rgba(229,9,20,0.8)]">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] text-cineRed font-semibold tracking-widest uppercase">Social Media Campaign</span>
+                        <h3 class="font-syne text-lg text-white mt-2 group-hover:text-cineRed transition-colors">Vortex Gaming Headset</h3>
+                        <p class="text-xs text-gray-500 mt-2">Editing dinamis high-energy untuk audiens sosial media.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 relative overflow-hidden bg-gradient-to-b from-darkBg to-black/50">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cineRed font-semibold text-xs tracking-widest uppercase mb-2">LAYANAN</span>
+                <h2 class="font-syne text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">LAYANAN TERBAIK SAYA</h2>
+                <p class="text-gray-400 text-sm">Menghadirkan rangkaian jasa video produksi post-production dengan presisi, kualitas, dan style yang modern.</p>
+            </div>
+
+            <!-- Services Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="reveal glass-card p-8 rounded-sm relative group">
+                    <div class="w-12 h-12 rounded-sm bg-cineRed/10 border border-cineRed/20 flex items-center justify-center text-cineRed mb-6 group-hover:bg-cineRed group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-film text-xl"></i>
+                    </div>
+                    <h3 class="font-syne text-xl text-white mb-4">Video Editing</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Penyusunan alur cerita yang dramatis, transisi yang mulus, dan pemotongan ritme audio-visual secara sempurna.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal glass-card p-8 rounded-sm relative group" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 rounded-sm bg-cineRed/10 border border-cineRed/20 flex items-center justify-center text-cineRed mb-6 group-hover:bg-cineRed group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                    </div>
+                    <h3 class="font-syne text-xl text-white mb-4">Motion Graphics</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Animasi logo, elemen visual overlay, intro 3D, serta infografis bergerak untuk meningkatkan estetika modern video Anda.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal glass-card p-8 rounded-sm relative group" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 rounded-sm bg-cineRed/10 border border-cineRed/20 flex items-center justify-center text-cineRed mb-6 group-hover:bg-cineRed group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-sliders text-xl"></i>
+                    </div>
+                    <h3 class="font-syne text-xl text-white mb-4">Color Grading</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Pemberian karakter warna (grading LUTs) untuk menciptakan vibes cinematic yang mendalam dan konsisten.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="reveal glass-card p-8 rounded-sm relative group" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 rounded-sm bg-cineRed/10 border border-cineRed/20 flex items-center justify-center text-cineRed mb-6 group-hover:bg-cineRed group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-share-nodes text-xl"></i>
+                    </div>
+                    <h3 class="font-syne text-xl text-white mb-4">Social Media Ads</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Format video interaktif vertikal (Reels, TikTok, Shorts) dengan pacing cepat demi memikat atensi pelanggan dalam 3 detik pertama.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="py-24 bg-black/30 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cineRed font-semibold text-xs tracking-widest uppercase mb-2">REPUTASI</span>
+                <h2 class="font-syne text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">APA KATA MEREKA?</h2>
+                <p class="text-gray-400 text-sm">Pendapat tulus dari para content creator, agensi, dan brand global yang telah mempercayakan karyanya kepada saya.</p>
+            </div>
+
+            <!-- Testimonials Slider Container -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testi 1 -->
+                <div class="reveal glass-card p-8 rounded-sm relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex gap-1 text-cineRed mb-6">
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                        </div>
+                        <p class="text-gray-300 text-xs leading-relaxed italic">"Kerja sama yang luar biasa! AQSATA mampu menerjemahkan arahan singkat saya menjadi video cinematic yang sangat estetik. Viewer music video kami naik pesat!"</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-white/5">
+                        <div class="w-10 h-10 rounded-full overflow-hidden bg-gray-800">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Marcus Reynolds - Client" class="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white uppercase">Alex Graham</h4>
+                            <p class="text-[9px] text-gray-500 uppercase mt-0.5">Indie Music Producer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 2 -->
+                <div class="reveal glass-card p-8 rounded-sm relative flex flex-col justify-between" style="transition-delay: 150ms;">
+                    <div>
+                        <div class="flex gap-1 text-cineRed mb-6">
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                        </div>
+                        <p class="text-gray-300 text-xs leading-relaxed italic">"Penyuntingan untuk campaign iklan brand otomotif kami selesai tepat waktu dengan hasil grading warna yang sangat memukau. Kualitasnya top notch!"</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-white/5">
+                        <div class="w-10 h-10 rounded-full overflow-hidden bg-gray-800">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" alt="Sasha Thorne - Client" class="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white uppercase">Sasha Thorne</h4>
+                            <p class="text-[9px] text-gray-500 uppercase mt-0.5">Brand Manager, APEX</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testi 3 -->
+                <div class="reveal glass-card p-8 rounded-sm relative flex flex-col justify-between" style="transition-delay: 300ms;">
+                    <div>
+                        <div class="flex gap-1 text-cineRed mb-6">
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <i class="fa-solid fa-star text-sm"></i>
+                        </div>
+                        <p class="text-gray-300 text-xs leading-relaxed italic">"AQSATA adalah penyelamat video YouTube kami. Pengeditannya tajam, transisi modern, dan transisi motion-nya selalu sukses memicu engagement audiens."</p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8 pt-6 border-t border-white/5">
+                        <div class="w-10 h-10 rounded-full overflow-hidden bg-gray-800">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150" alt="David Miller - Client" class="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white uppercase">David Miller</h4>
+                            <p class="text-[9px] text-gray-500 uppercase mt-0.5">Travel Influencer (1M+ Subs)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-gradient-to-t from-darkBg via-transparent to-transparent relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Left: Contact info -->
+                <div class="reveal">
+                    <span class="text-cineRed font-semibold text-xs tracking-widest uppercase mb-2">KONTAK</span>
+                    <h2 class="font-syne text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-6">AYO MULAILAH KOLABORASI</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-10">Punya project video seru? Jangan ragu hubungi saya untuk sekadar mengobrol tentang ide kreatif Anda atau langsung mengirimkan brief project Anda.</p>
+                    
+                    <!-- Quick contact details -->
+                    <div class="flex flex-col gap-6 mb-12">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-cineRed text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block">Email</span>
+                                <a href="mailto:hello@aqsata.com" class="text-white hover:text-cineRed transition-colors text-sm">hello@aqsata.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-cineRed text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block">Lokasi</span>
+                                <span class="text-white text-sm">Jakarta, Indonesia (Tersedia untuk Remote Global)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Channels Row -->
+                    <div>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block mb-4">IKUTI SAYA</span>
+                        <div class="flex gap-4">
+                            <a href="https://wa.me" target="_blank" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:bg-green-600 hover:border-green-600 transition-all"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                            <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:bg-rose-600 hover:border-rose-600 transition-all"><i class="fa-brands fa-instagram text-lg"></i></a>
+                            <a href="https://tiktok.com" target="_blank" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:bg-black hover:border-white transition-all"><i class="fa-brands fa-tiktok text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Contact form -->
+                <div class="reveal">
+                    <form id="contact-form" class="glass-card p-8 sm:p-10 rounded-sm flex flex-col gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="text-[10px] uppercase font-bold tracking-widest text-gray-400 block mb-2">Nama Lengkap</label>
+                                <input type="text" id="name" required class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm text-white focus:outline-none focus:border-cineRed transition-colors" placeholder="John Doe" />
+                            </div>
+                            <div>
+                                <label for="email" class="text-[10px] uppercase font-bold tracking-widest text-gray-400 block mb-2">Alamat Email</label>
+                                <input type="email" id="email" required class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm text-white focus:outline-none focus:border-cineRed transition-colors" placeholder="john@example.com" />
+                            </div>
+                        </div>
+                        <div>
+                            <label for="category" class="text-[10px] uppercase font-bold tracking-widest text-gray-400 block mb-2">Jenis Project</label>
+                            <select id="category" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm text-white focus:outline-none focus:border-cineRed transition-colors">
+                                <option class="bg-darkBg" value="cinematic">Cinematic Short / Film</option>
+                                <option class="bg-darkBg" value="music">Music Video</option>
+                                <option class="bg-darkBg" value="commercial">Commercial Promo / Ads</option>
+                                <option class="bg-darkBg" value="motion">Motion Graphic</option>
+                                <option class="bg-darkBg" value="other">Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="text-[10px] uppercase font-bold tracking-widest text-gray-400 block mb-2">Pesan / Brief Project</label>
+                            <textarea id="message" rows="4" required class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm text-white focus:outline-none focus:border-cineRed transition-colors resize-none" placeholder="Tulis rincian ide keren Anda di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-cineRed hover:bg-cineRed-dark text-white font-bold tracking-widest uppercase rounded-sm text-xs transition-all duration-300 transform hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(229,9,20,0.5)]">
+                            Kirim Pesan <i class="fa-solid fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-12 bg-black">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <span class="font-syne text-xl tracking-tighter text-white">AQ<span class="text-cineRed">SATA</span></span>
+            <p class="text-xs text-gray-600 text-center">&copy; 2026 AQSATA. All Rights Reserved. Crafted with cinematic passion.</p>
+            <div class="flex gap-4">
+                <a href="#hero" class="text-[10px] tracking-widest uppercase font-semibold text-gray-500 hover:text-white transition-colors">BACK TO TOP</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE VIDEO PREVIEW MODAL -->
+    <div id="video-modal" class="fixed inset-0 bg-black/95 z-50 hidden flex-col justify-center items-center p-4 backdrop-blur-md">
+        <!-- Close Button -->
+        <button onclick="closeVideoModal()" class="absolute top-6 right-6 text-white hover:text-cineRed text-3xl transition-colors p-3 focus:outline-none" aria-label="Close Modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        
+        <!-- Main Modal Container -->
+        <div class="max-w-4xl w-full flex flex-col gap-4">
+            <!-- Simulated Video Player Area -->
+            <div class="relative w-full aspect-video bg-darkCard rounded-sm overflow-hidden border border-white/10 flex items-center justify-center">
+                <!-- Video Cover Image -->
+                <img id="modal-video-cover" src="" alt="Video Cover" class="absolute inset-0 w-full h-full object-cover brightness-50" />
+                
+                <!-- Fake Audio Visualizer overlay (Cinematic vibes) -->
+                <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between h-10 gap-1 opacity-60">
+                    <div class="bg-cineRed w-1 h-3 animate-[pulse_1s_infinite]"></div>
+                    <div class="bg-cineRed w-1 h-6 animate-[pulse_1.2s_infinite_0.2s]"></div>
+                    <div class="bg-cineRed w-1 h-4 animate-[pulse_0.8s_infinite_0.4s]"></div>
+                    <div class="bg-cineRed w-1 h-8 animate-[pulse_1.5s_infinite_0.1s]"></div>
+                    <div class="bg-cineRed w-1 h-2 animate-[pulse_1s_infinite_0.6s]"></div>
+                    <div class="bg-cineRed w-1 h-5 animate-[pulse_1.1s_infinite_0.3s]"></div>
+                    <div class="bg-cineRed w-1 h-7 animate-[pulse_0.9s_infinite_0.5s]"></div>
+                </div>
+
+                <!-- Big glowing play button simulation -->
+                <div class="relative z-10 flex flex-col items-center gap-4">
+                    <span class="w-16 h-16 rounded-full bg-white/10 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white text-xl animate-pulse">
+                        <i class="fa-solid fa-circle-notch animate-spin text-cineRed"></i>
+                    </span>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest font-mono">MEMUTAR FILE PREVIEW SECARA CINEMATIC...</p>
+                </div>
+            </div>
+
+            <!-- Meta details under video -->
+            <div class="flex justify-between items-start mt-2">
+                <div>
+                    <span id="modal-video-category" class="text-[10px] text-cineRed uppercase tracking-widest font-bold">CATEGORY</span>
+                    <h3 id="modal-video-title" class="font-syne text-xl text-white mt-1">Project Title</h3>
+                </div>
+                <a href="#contact" onclick="closeVideoModal()" class="px-4 py-2 bg-cineRed hover:bg-cineRed-dark text-white font-bold tracking-wider uppercase rounded-sm text-[10px] transition-all">
+                    Booking Video Serupa
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-notif" class="fixed bottom-6 right-6 bg-darkCard border border-cineRed p-4 rounded-sm shadow-[0_5px_20px_rgba(229,9,20,0.3)] transform translate-y-24 opacity-0 transition-all duration-500 ease-out z-50 flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-cineRed/10 border border-cineRed flex items-center justify-center text-cineRed">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <h5 class="text-xs font-bold text-white uppercase tracking-wider">Pesan Terkirim!</h5>
+            <p class="text-[10px] text-gray-400 mt-0.5">AQSATA akan menghubungi Anda sesegera mungkin.</p>
+        </div>
+    </div>
+
+    <!-- MAIN JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Preloader Handler
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.classList.add('opacity-0');
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 700);
+        });
+
+        // 2. Mouse Glow Tracker
+        const glow = document.getElementById('mouse-glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.left = `${e.clientX}px`;
+            glow.style.top = `${e.clientY}px`;
+        });
+
+        // 3. Typing Subtitle Animation
+        const words = ["Video Editor", "Motion Designer", "Content Creator", "Cinematic Storyteller"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingText = document.getElementById('typing-text');
+
+        function type() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) {
+                typingText.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = 100;
+            if (isDeleting) typeSpeed /= 2;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 1800; // Pause at end of word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 500; // Pause before typing next word
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        document.addEventListener("DOMContentLoaded", () => setTimeout(type, 1000));
+
+        // 4. Mobile Menu Drawer logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Close menu if clicking outside of the drawer
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target) && !mobileMenu.classList.contains('translate-x-full')) {
+                mobileMenu.classList.add('translate-x-full');
+            }
+        });
+
+        // 5. Scroll Reveal Implementation
+        const reveals = document.querySelectorAll('.reveal');
+        function revealOnScroll() {
+            const triggerBottom = window.innerHeight * 0.85;
+            reveals.forEach(reveal => {
+                const revealTop = reveal.getBoundingClientRect().top;
+                if (revealTop < triggerBottom) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once initially to check for elements on viewport at loading
+        window.addEventListener('load', revealOnScroll);
+
+        // 6. Navbar Blur and Active Links on Scroll
+        const header = document.querySelector('header');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            // Navbar blur background
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg', 'bg-black/90');
+                header.classList.remove('glass-nav');
+            } else {
+                header.classList.remove('shadow-lg', 'bg-black/90');
+                header.classList.add('glass-nav');
+            }
+
+            // Active nav state tracker
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-cineRed');
+                link.classList.add('text-gray-300');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('text-cineRed');
+                    link.classList.remove('text-gray-300');
+                }
+            });
+        });
+
+        // 7. Portfolio Category Filter logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active classes
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-cineRed', 'text-white');
+                    b.classList.add('bg-white/5', 'text-gray-400');
+                });
+                
+                // Add active to current
+                btn.classList.add('active', 'bg-cineRed', 'text-white');
+                btn.classList.remove('bg-white/5', 'text-gray-400');
+
+                const category = btn.getAttribute('data-category');
+
+                portfolioItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                        // Trigger gentle scaling entry animation
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // 8. Cinematic Video Modal Handlers
+        const videoModal = document.getElementById('video-modal');
+        const modalVideoCover = document.getElementById('modal-video-cover');
+        const modalVideoTitle = document.getElementById('modal-video-title');
+        const modalVideoCategory = document.getElementById('modal-video-category');
+
+        function openVideoModal(title, category, coverUrl) {
+            modalVideoCover.src = coverUrl;
+            modalVideoTitle.textContent = title;
+            modalVideoCategory.textContent = category;
+
+            videoModal.classList.remove('hidden');
+            videoModal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Stop scrolling
+        }
+
+        function closeVideoModal() {
+            videoModal.classList.add('hidden');
+            videoModal.classList.remove('flex');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        }
+
+        // Close modal when hitting ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+                closeVideoModal();
+            }
+        });
+
+        // 9. Contact Form Submit with Custom Toast
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast-notif');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Simulate sending message...
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Mengirim...';
+
+            setTimeout(() => {
+                // Clear Form
+                contactForm.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+
+                // Fire Custom Toast (no boring browser alert)
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                // Auto hide toast after 4.5 seconds
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 4500);
+
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
